@@ -1,0 +1,89 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #0f0f0f;
+    color: white;
+}
+
+.skill-section {
+    padding: 40px;
+    text-align: center;
+}
+h1{color: #0f0f0f;}
+.skill-section h1 {
+    color: #00ff66;
+    margin-bottom: 40px;
+}
+
+/* 技能卡片排版 */
+.skill-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    background-color: #1a1a1a;
+    border: 2px solid #00ff66;
+    border-radius: 20px;
+    padding: 20px;
+    margin: 30px auto;
+    width: 80%;
+    box-shadow: 0 0 20px #00ff66;
+    transition: transform 0.3s;
+}
+
+/* 滑鼠放大 */
+.skill-card:hover {
+    transform: scale(1.03);
+}
+
+/* 圖片 */
+.skill-card img {
+    width: 250px;
+    border-radius: 15px;
+    border: 3px solid #00ff66;
+    box-shadow: 0 0 15px #00ff66;
+}
+
+/* 文字區 */
+.skill-text {
+    text-align: left;
+    max-width: 500px;
+}
+
+.skill-text h2 {
+    color: #00ff66;
+}
+
+.skill-text p {
+    line-height: 1.6;
+}
+
+
+/* -------------------- RWD 響應式設計 -------------------- */
+@media screen and (max-width: 992px) {
+    .skill-card {
+        width: 90%;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .skill-section {
+        padding: 20px;
+    }
+    
+    .skill-card {
+        flex-direction: column;
+        width: 95%;
+        text-align: center;
+    }
+    
+    .skill-card img {
+        width: 100%;
+        max-width: 300px;
+    }
+    
+    .skill-text {
+        text-align: center;
+        max-width: 100%;
+    }
+}

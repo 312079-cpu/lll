@@ -1,0 +1,295 @@
+@import url('https://fonts.googleapis.com/css2?family=LXGW+WenKai+Mono+TC&display=swap');
+*{
+    margin: 0;
+    padding: 0;
+}
+
+p{
+    color: bl;
+}
+
+h1 a{
+    color: rgb(255, 255, 255);
+    text-decoration: none;
+}
+
+body{
+    background-color: rgb(0, 0, 0);
+}
+
+header,aside,main,footer{
+    border-radius: 15px;
+    margin: 15px;
+    box-shadow: 5px 5px 10px 4px #eff6e0;
+}
+
+aside,main{
+    margin: 30px 15px;
+}
+
+/* -------------------- 頁首 (Header) 樣式 - 無變動 -------------------- */
+header{
+    margin: auto;
+    width: 80%;
+    height: 200px;
+    background-color: #81b29a;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* -------------------- 導航列 (Nav) 樣式 - 無變動 -------------------- */
+nav ul{
+    margin-top: 30px;
+    display: flex;
+    /* 讓整個 nav ul 區塊可以置中，但不影響 flex 排列 */
+    padding: 0;
+}
+
+nav ul li{
+    margin: 0 30px;
+    font-size: 1.2em;
+    list-style: none;
+}
+
+/* -------------------- 連結 (Anchor) 樣式 - 新增 -------------------- */
+nav ul li a {
+    /* 讓連結一開始是深色，沒有底線 */
+    text-decoration: none; /* 移除預設底線 */
+    color: #333; /* 初始文字顏色 (深灰色) */
+    position: relative; /* 為了之後的底線效果設定定位點 */
+    
+    /* 【關鍵】加入過渡效果：讓所有屬性變化在 0.3 秒內平滑完成 */
+    transition: all 0.3s ease; 
+}
+
+/* -------------------- 滑鼠移入 (Hover) 效果 - 新增 -------------------- */
+nav ul li a:hover {
+    color: #ff3399; /* 滑鼠移入時，文字變成亮粉色 */
+}
+
+/* -------------------- 滑入底線效果 (Line Slide-in Effect) - 新增 -------------------- */
+
+/* 1. 設定底線的初始狀態：位於底部，寬度為 0 (隱藏) */
+nav ul li a::after {
+    content: ''; /* 偽元素必須有 content 屬性 */
+    position: absolute; /* 相對於父元素 a 定位 */
+    left: 0; 
+    bottom: -5px; /* 位於文字下方 5px 處 */
+    width: 0; /* 初始寬度為零，看不見 */
+    height: 3px; /* 底線的厚度 */
+    background-color: #ff3399; /* 底線顏色 */
+    
+    /* 【關鍵】底線的寬度變化也加入過渡效果，讓它平滑滑入 */
+    transition: width 0.3s ease-out; 
+}
+
+/* 2. 設定滑鼠移入時的底線狀態：寬度變成 100% (顯示) */
+nav ul li a:hover::after {
+    width: 100%; /* 滑鼠移入時，底線從 0 寬度變成 100% 寬度 */
+}
+
+#box1{
+    display: flex;
+    width: 80%;
+    margin: auto;
+}
+
+#photo{
+    width: 130px;
+    height: 130px;
+    background-color: #598392;
+    border-radius: 130px;
+    margin: auto;
+    margin-top: 30px;
+    border: 10px rgb(239, 235, 235) solid;
+
+    overflow: hidden;
+}
+
+#photo img{
+    position: relative;
+    width: 225px;
+    top: 1px;
+    bottom: 50px;
+    left: -25px;
+    right: 5px;
+}
+
+aside p{
+    text-align: center;
+    margin-top: 20px;
+}
+
+#a_text{
+    padding: 0 20px;
+    text-align: left;
+}
+
+main{
+    width: 75%;
+    padding: 20px;
+    background-color: #eff6e0;
+}
+
+.s1{
+    display: flex;
+    margin: 20px 0;
+}
+.s1 img{
+    width: 50%;
+    display: block;
+}
+
+.s1:nth-of-type(2){
+    flex-direction: row-reverse;
+}
+
+.s1:nth-of-type(1) img{
+    margin-right: 20px;
+}
+
+.s1:nth-of-type(2) img{
+    margin-left: 20px;
+}
+
+aside{
+    width: 25%;
+    height: 600px;
+    background-color: #81b29a;
+}
+
+footer{
+    margin: auto;
+    width: 80%;
+    height: 100px;
+    background-color: #d7acd4;
+}
+
+.newsDiv{
+    margin: 20px 0;
+    display: flex;
+}
+
+.newsImg{
+    width: 110px;
+    height: 110px;
+    background-size: cover;
+    background-repeat: no-repeat;
+    border-radius:  15px;
+}
+
+.newsDiv:nth-of-type(1) .newsImg{
+    background-image: url(image/05.png);
+    background-position: -5px 0;
+}
+.newsDiv:nth-of-type(2) .newsImg{
+    background-image: url(image/06.jpg);
+}
+.newsDiv:nth-of-type(3) .newsImg{
+    background-image: url(image/07.png);
+    background-position: -10px 0; 
+}
+.newsDiv:nth-of-type(4) .newsImg{
+    background-image: url(image/08.png);
+    background-position: -10px 0;
+}
+
+
+.newsTxt{
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    margin-left: 20px;
+    width: 100%;
+}
+
+.newsTxt button{
+    width: 100px;
+    margin-left: auto;
+}
+/* -------------------- RWD 響應式設計 -------------------- */
+@media screen and (max-width: 992px) {
+    header, #box1, footer {
+        width: 95%;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    header {
+        height: auto;
+        padding: 20px 0;
+    }
+    
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-top: 15px;
+    }
+    
+    nav ul li {
+        margin: 5px 15px;
+    }
+    
+    #box1 {
+        flex-direction: column;
+    }
+    
+    aside {
+        width: 100%;
+        height: auto;
+        padding-bottom: 20px;
+        margin: 15px 0;
+    }
+    
+    main {
+        width: 100%;
+        margin: 15px 0;
+        box-sizing: border-box;
+    }
+    
+    .s1 {
+        flex-direction: column !important;
+        align-items: center;
+    }
+    
+    .s1 img {
+        width: 100%;
+        margin: 0 0 15px 0 !important;
+    }
+    
+    .newsDiv {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    
+    .newsTxt {
+        margin-left: 0;
+        margin-top: 15px;
+    }
+    
+    .newsTxt button {
+        margin: 10px auto 0;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    header h1 {
+        font-size: 1.5em;
+    }
+    
+    nav ul li {
+        margin: 5px 10px;
+        font-size: 1em;
+    }
+    
+    footer {
+        height: auto;
+        padding: 20px;
+        font-size: 0.9em;
+        text-align: center;
+    }
+}

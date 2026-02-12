@@ -1,0 +1,110 @@
+main {
+  background-color: #81b29a;
+  padding: 40px 20px;
+  font-family: "Microsoft JhengHei", sans-serif;
+}
+
+.contact-section {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* 處理兩欄排版 */
+.form-row {
+  display: flex;
+  gap: 30px;
+}
+
+.form-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.full-width {
+  width: 100%;
+}
+
+/* 標籤樣式 */
+label {
+  font-weight: bold;
+  margin-bottom: 8px;
+  color: #333;
+  display: flex;
+  align-items: center;
+}
+
+.required {
+  color: #e74c3c;
+  margin-right: 5px;
+}
+
+/* 性別單選框 */
+.radio-group {
+  display: inline-flex;
+  gap: 15px;
+  margin-bottom: 8px;
+  margin-left: 10px;
+  font-weight: normal;
+}
+
+/* 輸入框樣式 */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+textarea {
+  padding: 12px 15px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.3s;
+}
+
+input:focus, textarea:focus {
+  border-color: #87cefa;
+}
+
+textarea {
+  resize: vertical;
+}
+
+/* 按鈕樣式 */
+.button-container {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 10px;
+}
+
+.submit-btn {
+  background-color: #000000; /* 淺藍色 */
+  color: rgb(255, 255, 255);
+  border: none;
+  padding: 15px 40px;
+  border-radius: 50px;
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: bold;
+  transition: background-color 0.3s;
+}
+
+.submit-btn:hover {
+  background-color: #70b8e0;
+}
+
+/* 手機版適應 RWD */
+@media (max-width: 600px) {
+  .form-row {
+    flex-direction: column;
+    gap: 20px;
+  }
+}

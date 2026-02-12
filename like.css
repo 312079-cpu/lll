@@ -1,0 +1,91 @@
+/* --- 角色專長區段 (like.css) --- */
+
+section.character-profile {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.05);
+    border: 4px solid transparent;
+    transition: all 0.3s ease;
+}
+
+section.character-profile:hover {
+    transform: translateY(-8px);
+    box-shadow: 8px 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* 新增：圖文並排容器 */
+.char-layout {
+    display: flex;
+    align-items: flex-start; /* 頂端對齊 */
+    gap: 20px; /* 圖片與文字的間距 */
+}
+
+/* 新增：圖片樣式 */
+.char-img {
+    width: 150px; /* 固定的圖片寬度 */
+    height: 150px;
+    object-fit: cover; /* 確保圖片不變形 */
+    box-shadow: 3px 5px 10px 2px rgb(0, 0, 0);
+    flex-shrink: 0; /* 防止圖片被擠壓 */
+    border-radius: 15px;
+}
+
+/* 文字內容區域自動填滿剩餘空間 */
+.char-info {
+    flex: 1;
+}
+
+section.character-profile h2 {
+    margin-top: 0;
+    font-size: 1.4rem;
+    display: flex;
+    align-items: center;
+    border-bottom: 2px dashed #eee;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+/* 角色顏色保持不變 */
+#shin-chan { border-color: #ff7675; }
+#shin-chan h2 { color: #d63031; }
+#kazama { border-color: #74b9ff; }
+#kazama h2 { color: #0984e3; }
+#nene { border-color: #fd79a8; }
+#nene h2 { color: #e84393; }
+#bo-chan { border-color: #55efc4; }
+#bo-chan h2 { color: #00b894; }
+
+/* 列表樣式 */
+section.character-profile ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+section.character-profile li {
+    background: #fdfdfd;
+    margin: 8px 0;
+    padding: 10px 15px;
+    border-radius: 10px;
+    border-left: 5px solid #eee;
+    color: #555;
+    font-size: 0.95rem;
+}
+
+section.character-profile strong {
+    font-weight: bold;
+    margin-right: 5px;
+}
+
+/* 手機版自動改為上下排列 */
+@media (max-width: 600px) {
+    .char-layout {
+        flex-direction: column;
+        align-items: center;
+    }
+    .char-img {
+        width: 100%;
+        height: auto;
+    }
+}
